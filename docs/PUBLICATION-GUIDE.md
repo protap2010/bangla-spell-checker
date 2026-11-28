@@ -52,7 +52,7 @@
 - [ ] **লেবেল যাচাই:** `results/ANNOTATION-README.md` পড়ে প্রতিটা লেবেল নিজে দেখুন। তারপর `node scripts/precision.js` আর `node paper/build.js` চালান।
 - [ ] **প্রতিটা তথ্যসূত্র Google Scholar-এ মিলিয়ে নিন:** শিরোনাম, conference, সাল, পাতা। বিশেষ করে [৪], [৫] (UzZaman ও Khan), [৭] (Unicode অধ্যায় নম্বর) আর [১৪] (Pirinen ও Lindén)।
 - [ ] **২০১৯–২০২৫ সালের বাংলা বানান-যাচাই নিয়ে ২–৪টা নতুন paper যোগ করুন।** Neural বা BERT-ভিত্তিক কাজ, Google Scholar-এ "Bangla spell checker" খুঁজে। Reviewer এগুলো আশা করবেন। যোগ করার আগে নিজে পড়ে নিশ্চিত হবেন।
-- [ ] **GitHub-এ code তুলুন** `https://github.com/protap2010/bangla-spell-checker` ঠিকানায়, কারণ paper-এ এটাই লেখা।
+- [x] **GitHub-এ code তোলা হয়েছে:** https://github.com/protap2010/bangla-spell-checker (live website: https://protap2010.github.io/bangla-spell-checker/)।
 - [ ] **অফিসিয়াল template-এ লেখা বসান।** IEEE বা ACL-এর Word বা LaTeX template নামিয়ে আমাদের লেখা কপি করুন। আমাদের PDF শুধু দেখতে IEEE-র মতো।
 - [ ] **Double-blind review হলে নাম গোপন করুন।** অনেক conference-এ review-এর সংস্করণে নাম, ঠিকানা, GitHub link আর কৃতজ্ঞতা সরাতে হয়।
 - [ ] **AI ব্যবহারের ঘোষণা রাখুন।** Acknowledgment-এ AI সহকারী ব্যবহারের কথা লেখা আছে। IEEE-র নীতিতে এটা বাধ্যতামূলক, সরাবেন না।

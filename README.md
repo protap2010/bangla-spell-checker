@@ -169,18 +169,18 @@ Spell Checker/
 
 ---
 
-## GitHub-এ তোলা
+## Online
 
-গবেষণাপত্রে লেখা আছে code পাওয়া যাবে `https://github.com/protap2010/bangla-spell-checker`-এ। জমা দেওয়ার আগে repo-টা বানাতে হবে:
+- **Website (live):** https://protap2010.github.io/bangla-spell-checker/
+- **লেবেল দেওয়ার website:** https://protap2010.github.io/bangla-spell-checker/annotation/
+- **Code:** https://github.com/protap2010/bangla-spell-checker
+
+নিজের PC থেকে পরিবর্তন তুলতে:
 ```
-git init
 git add .
-git commit -m "Bangla shatva/natva spell checker with evaluation and paper"
-git branch -M main
-git remote add origin https://github.com/protap2010/bangla-spell-checker.git
-git push -u origin main
+git commit -m "কী বদলালেন"
+git push
 ```
-`data/external/` আর `node_modules/` `.gitignore`-এ আছে, তাই বড় ফাইল যাবে না।
 
 ---
 
