@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>বানান-যাচাইয়ের লেবেল দেওয়া</title>
+<style>
+  body { margin: 0; font-family: "Nirmala UI", "Noto Sans Bengali", "Kalpurush", sans-serif; font-size: 17px; line-height: 1.7; color: #1f2933; background: #f5f7fa; }
+  .wrap { max-width: 900px; margin: 0 auto; padding: 16px 20px 40px; }
+  header { background: #16324f; color: #fff; padding: 14px 0; }
+  header h1 { margin: 0; font-size: 24px; }
+  .card { background: #fff; border: 1px solid #d9e1ea; border-radius: 10px; padding: 16px 18px; margin-top: 14px; }
+  label { font-weight: 700; }
+  select, input[type=text] { font: inherit; padding: 4px 8px; border: 1px solid #c8d2de; border-radius: 6px; }
+  .row { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; }
+  .word { font-size: 32px; font-weight: 700; color: #16324f; }
+  .sugg { font-size: 20px; color: #1e7b34; }
+  .meta { color: #5f6b7a; font-size: 15px; }
+  .example { background: #f6f8fb; border-left: 4px solid #3a6ea5; padding: 8px 12px; margin: 10px 0; }
+  .example mark { background: #ffe58a; padding: 0 2px; }
+  .buttons { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 8px; margin-top: 10px; }
+  .btn { font: inherit; font-size: 15px; text-align: left; padding: 8px 10px; border: 1px solid #c8d2de; border-radius: 8px; background: #fff; cursor: pointer; }
+  .btn:hover { border-color: #3a6ea5; }
+  .btn.sel { background: #3a6ea5; color: #fff; border-color: #3a6ea5; }
+  .btn kbd { font-family: Consolas, monospace; background: #eef2f7; color: #16324f; border-radius: 4px; padding: 0 5px; margin-right: 6px; }
+  .btn.sel kbd { background: #fff; }
+  .nav { display: flex; justify-content: space-between; align-items: center; margin-top: 12px; gap: 8px; flex-wrap: wrap; }
+  .nav button, .tool { font: inherit; font-size: 15px; padding: 6px 14px; border-radius: 7px; border: 1px solid #c8d2de; background: #fff; cursor: pointer; }
+  .primary { background: #16324f !important; color: #fff; border-color: #16324f !important; }
+  .bar { height: 8px; background: #e3e9f0; border-radius: 4px; overflow: hidden; margin-top: 6px; }
+  .bar div { height: 100%; background: #1e7b34; width: 0; }
+  .muted { color: #5f6b7a; font-size: 14px; }
+</style>
+</head>
+<body>
+<header><div class="wrap"><h1>বানান-যাচাইয়ের লেবেল দেওয়া (blind)</h1>
+  <div class="muted" style="color:#dbe5f0">আগের কোনো লেবেল এখানে দেখানো হয় না। নিয়ম জানতে পড়ুন <code>annotation/GUIDELINES.md</code>। কাজ এই browser-এ জমা থাকে।</div></div></header>
+<div class="wrap">
+  <div class="card row">
+    <div><label for="who">যাচাইকারী:</label> <input id="who" type="text" placeholder="যেমন A বা B" size="8"></div>
+    <div><label for="set">নমুনা:</label> <select id="set"></select></div>
+    <button class="tool" id="export">ফলাফল ডাউনলোড (.tsv)</button>
+  </div>
+
+  <div class="card" id="item">
+    <div class="row" style="justify-content:space-between">
+      <div class="meta" id="pos"></div>
+      <div class="meta" id="done"></div>
+    </div>
+    <div class="bar"><div id="bar"></div></div>
+    <div style="margin-top:10px"><span class="word" id="word"></span> <span class="sugg" id="sugg"></span></div>
+    <div class="meta" id="info"></div>
+    <div class="example" id="example"></div>
+    <div class="buttons" id="buttons"></div>
+    <div class="nav">
+      <button id="prev">← আগের</button>
+      <button id="nextOpen">পরের ফাঁকা</button>
+      <button id="next" class="primary">পরের →</button>
+    </div>
+    <p class="muted">কীবোর্ড: সংখ্যা (১–৮ বা 1–8) দিয়ে লেবেল, → পরের, ← আগের।</p>
+  </div>
+</div>
+
+<script src="samples.js"></script>
+<script>
+(function () {
+  'use strict';
+  const SETS = window.ANNOTATION_SETS;
+  const FLAG_LABELS = [
+    ['TP', 'আসল ষ/ণ ভুল, প্রস্তাব ঠিক'],
+    ['TPP', 'আসল ষ/ণ ভুল, প্রস্তাব আংশিক'],
+    ['OT', 'ভুল বানান, তবে অন্য ধরনের'],
+    ['FA-NE', 'সঠিক শব্দ: নাম (ব্যক্তি/স্থান/প্রতিষ্ঠান)'],
+    ['FA-LW', 'সঠিক শব্দ: বিদেশি শব্দ'],
+    ['FA-CP', 'সঠিক শব্দ: সমাস / জোড়া শব্দ'],
+    ['FA-TB', 'সঠিক শব্দ: তদ্ভব/দেশি/ক্রিয়া'],
+    ['AMB', 'অনিশ্চিত']
+  ];
+  const PAIR_LABELS = [
+    ['REAL', 'হ্যাঁ, বাঁ দিকেরটা ভুল বানান'],
+    ['VALID', 'না, দুটোই সঠিক শব্দ / নামের ভিন্ন রূপ'],
+    ['AMB', 'অনিশ্চিত']
+  ];
+  const $ = (id) => document.getElementById(id);
+  const toBn = (s) => String(s).replace(/\d/g, (d) => '০১২৩৪৫৬৭৮৯'[d]);
+  let set = SETS[0], idx = 0;
+
+  const key = () => `ann:${($('who').value || 'X').trim()}:${set.id}`;
+  const load = () => { try { return JSON.parse(localStorage.getItem(key()) || '{}'); } catch (e) { return {}; } };
+  const save = (data) => localStorage.setItem(key(), JSON.stringify(data));
+  const labels = () => (set.kind === 'flag' ? FLAG_LABELS : PAIR_LABELS);
+
+  for (const s of SETS) {
+    const o = document.createElement('option');
+    o.value = s.id; o.textContent = `${s.title} (${toBn(s.items.length)})`;
+    $('set').appendChild(o);
+  }
+  $('who').value = localStorage.getItem('ann:who') || '';
+
+  function esc(s) { return String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c])); }
+
+  function render() {
+    const data = load();
+    const it = set.items[idx];
+    const done = set.items.filter((x) => data[x.n]).length;
+    $('pos').textContent = `${toBn(idx + 1)} / ${toBn(set.items.length)}`;
+    $('done').textContent = `লেবেল দেওয়া: ${toBn(done)}`;
+    $('bar').style.width = (100 * done / set.items.length) + '%';
+    $('word').textContent = it.word;
+    if (set.kind === 'flag') {
+      $('sugg').textContent = `→ প্রস্তাব: ${it.suggestion}`;
+      $('info').textContent = `নিয়ম: ${it.rules} · corpus-এ ${toBn(it.freq)} বার`;
+    } else {
+      $('sugg').textContent = `→ সম্ভাব্য সঠিক: ${it.correct}`;
+      $('info').textContent = `প্রশ্ন: বাঁ দিকের শব্দটা কি ভুল বানান? · ${toBn(it.freq)} বার বনাম ${toBn(it.freqCorrect)} বার`;
+    }
+    const ex = esc(it.example || '');
+    $('example').innerHTML = ex.split(esc(it.word)).join(`<mark>${esc(it.word)}</mark>`);
+    $('buttons').innerHTML = labels().map(([code, text], i) =>
+      `<button class="btn ${data[it.n] === code ? 'sel' : ''}" data-code="${code}"><kbd>${i + 1}</kbd>${text}</button>`).join('');
+  }
+
+  function choose(code) {
+    const data = load();
+    data[set.items[idx].n] = code;
+    save(data);
+    if (idx < set.items.length - 1) idx++;
+    render();
+  }
+
+  $('buttons').addEventListener('click', (e) => { const b = e.target.closest('[data-code]'); if (b) choose(b.dataset.code); });
+  $('prev').addEventListener('click', () => { if (idx > 0) idx--; render(); });
+  $('next').addEventListener('click', () => { if (idx < set.items.length - 1) idx++; render(); });
+  $('nextOpen').addEventListener('click', () => {
+    const data = load();
+    const j = set.items.findIndex((x, k) => k > idx && !data[x.n]);
+    const k0 = j >= 0 ? j : set.items.findIndex((x) => !data[x.n]);
+    if (k0 >= 0) idx = k0;
+    render();
+  });
+  $('set').addEventListener('change', () => { set = SETS.find((s) => s.id === $('set').value); idx = 0; render(); });
+  $('who').addEventListener('change', () => { localStorage.setItem('ann:who', $('who').value.trim()); render(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.target.tagName === 'INPUT') return;
+    const digit = '১২৩৪৫৬৭৮'.indexOf(e.key) >= 0 ? '১২৩৪৫৬৭৮'.indexOf(e.key) + 1 : parseInt(e.key, 10);
+    if (digit >= 1 && digit <= labels().length) { choose(labels()[digit - 1][0]); e.preventDefault(); }
+    if (e.key === 'ArrowRight') { $('next').click(); e.preventDefault(); }
+    if (e.key === 'ArrowLeft') { $('prev').click(); e.preventDefault(); }
+  });
+  $('export').addEventListener('click', () => {
+    const data = load();
+    const rows = [['n', 'word', set.kind === 'flag' ? 'suggestion' : 'correct', 'label']]
+      .concat(set.items.map((x) => [x.n, x.word, set.kind === 'flag' ? x.suggestion : x.correct, data[x.n] || '']));
+    const tsv = rows.map((r) => r.join('\t')).join('\n') + '\n';
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([tsv], { type: 'text/tab-separated-values;charset=utf-8' }));
+    a.download = `labels-${($('who').value || 'X').trim()}-${set.id}.tsv`;
+    document.body.appendChild(a); a.click(); a.remove();
+  });
+  render();
+})();
+</script>
+</body>
+</html>

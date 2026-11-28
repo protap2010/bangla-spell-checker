@@ -1,0 +1,177 @@
+{
+  "source": "Leipzig Bengali Newscrawl 2011 (100K sentences) — source of naturally occurring errors",
+  "candidates": 411,
+  "labels": {
+    "REAL": 389,
+    "VALID": 12,
+    "AMB": 10
+  },
+  "realTokens": 1354,
+  "under": 229,
+  "over": 160,
+  "underGovernedPct": 71.17903930131004,
+  "all": {
+    "n": 389,
+    "tokens": 1354,
+    "A": {
+      "recall": 42.673521850899746,
+      "recallTok": 47.71048744460857,
+      "correction": 41.90231362467866,
+      "correctionTok": 47.41506646971935
+    },
+    "C": {
+      "recall": 46.7866323907455,
+      "recallTok": 51.10782865583457,
+      "correction": 46.7866323907455,
+      "correctionTok": 51.10782865583457
+    },
+    "D": {
+      "recall": 45.75835475578406,
+      "recallTok": 50.22156573116691,
+      "correction": 45.75835475578406,
+      "correctionTok": 50.22156573116691
+    },
+    "F": {
+      "recall": 45.75835475578406,
+      "recallTok": 50.22156573116691,
+      "correction": 45.75835475578406,
+      "correctionTok": 50.22156573116691
+    },
+    "H": {
+      "recall": 96.91516709511568,
+      "recallTok": 98.3751846381093,
+      "correction": 83.03341902313625,
+      "correctionTok": 76.07090103397341,
+      "correctionTop3": 87.91773778920309
+    },
+    "G": {
+      "recall": 97.68637532133675,
+      "recallTok": 98.74446085672082,
+      "correction": 91.00257069408741,
+      "correctionTok": 82.7178729689808
+    }
+  },
+  "underOnly": {
+    "n": 229,
+    "tokens": 855,
+    "A": {
+      "recall": 71.17903930131004,
+      "recallTok": 75.08771929824562,
+      "correction": 71.17903930131004,
+      "correctionTok": 75.08771929824562
+    },
+    "C": {
+      "recall": 75.10917030567686,
+      "recallTok": 77.19298245614036,
+      "correction": 75.10917030567686,
+      "correctionTok": 77.19298245614036
+    },
+    "D": {
+      "recall": 73.36244541484716,
+      "recallTok": 75.78947368421052,
+      "correction": 73.36244541484716,
+      "correctionTok": 75.78947368421052
+    },
+    "F": {
+      "recall": 73.36244541484716,
+      "recallTok": 75.78947368421052,
+      "correction": 73.36244541484716,
+      "correctionTok": 75.78947368421052
+    },
+    "H": {
+      "recall": 96.94323144104804,
+      "recallTok": 98.01169590643275,
+      "correction": 82.53275109170306,
+      "correctionTok": 84.09356725146199,
+      "correctionTop3": 89.08296943231441
+    },
+    "G": {
+      "recall": 97.81659388646288,
+      "recallTok": 98.47953216374269,
+      "correction": 95.19650655021834,
+      "correctionTok": 94.15204678362574
+    }
+  },
+  "overOnly": {
+    "n": 160,
+    "tokens": 499,
+    "A": {
+      "recall": 1.875,
+      "recallTok": 0.8016032064128257,
+      "correction": 0,
+      "correctionTok": 0
+    },
+    "C": {
+      "recall": 6.25,
+      "recallTok": 6.412825651302605,
+      "correction": 6.25,
+      "correctionTok": 6.412825651302605
+    },
+    "D": {
+      "recall": 6.25,
+      "recallTok": 6.412825651302605,
+      "correction": 6.25,
+      "correctionTok": 6.412825651302605
+    },
+    "F": {
+      "recall": 6.25,
+      "recallTok": 6.412825651302605,
+      "correction": 6.25,
+      "correctionTok": 6.412825651302605
+    },
+    "H": {
+      "recall": 96.875,
+      "recallTok": 98.99799599198397,
+      "correction": 83.75,
+      "correctionTok": 62.324649298597194,
+      "correctionTop3": 86.25
+    },
+    "G": {
+      "recall": 97.5,
+      "recallTok": 99.19839679358718,
+      "correction": 85,
+      "correctionTok": 63.12625250501002
+    }
+  },
+  "underGoverned": {
+    "n": 163,
+    "tokens": 642,
+    "A": {
+      "recall": 100,
+      "recallTok": 100,
+      "correction": 100,
+      "correctionTok": 100
+    },
+    "C": {
+      "recall": 96.93251533742331,
+      "recallTok": 96.26168224299066,
+      "correction": 96.93251533742331,
+      "correctionTok": 96.26168224299066
+    },
+    "D": {
+      "recall": 94.47852760736197,
+      "recallTok": 94.39252336448598,
+      "correction": 94.47852760736197,
+      "correctionTok": 94.39252336448598
+    },
+    "F": {
+      "recall": 94.47852760736197,
+      "recallTok": 94.39252336448598,
+      "correction": 94.47852760736197,
+      "correctionTok": 94.39252336448598
+    },
+    "H": {
+      "recall": 99.38650306748467,
+      "recallTok": 99.37694704049844,
+      "correction": 82.82208588957056,
+      "correctionTok": 86.60436137071652,
+      "correctionTop3": 88.34355828220859
+    },
+    "G": {
+      "recall": 99.38650306748467,
+      "recallTok": 99.37694704049844,
+      "correction": 99.38650306748467,
+      "correctionTok": 99.37694704049844
+    }
+  }
+}

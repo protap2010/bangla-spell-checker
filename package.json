@@ -1,0 +1,14 @@
+{
+  "name": "bangla-spell-checker",
+  "version": "1.0.0",
+  "description": "ষত্ব ও ণত্ব বিধান ভিত্তিক বাংলা বানান যাচাই",
+  "private": true,
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "docx": "^9.16.1",
+    "nspell": "^2.1.5"
+  }
+}

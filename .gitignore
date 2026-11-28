@@ -1,0 +1,4 @@
+data/external/
+node_modules/
+results/labels/
+*.log

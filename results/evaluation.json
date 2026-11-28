@@ -1,0 +1,1042 @@
+{
+  "date": "2026-11-28T16:07:17.577Z",
+  "systems": {
+    "A": "Rules only (S1–S3, N1–N2), no filters",
+    "B": "A + linguistic filters (joined-na, morpheme boundary, verb endings)",
+    "C": "B + curated lexical lists (exceptions, misspelling dictionary)",
+    "D": "C + precompiled Hunspell veto list (hybrid)",
+    "E": "C + full runtime Hunspell veto (hybrid upper bound)",
+    "F": "D + character n-gram loanword/name filter (deployed)",
+    "H": "Hunspell bn_BD (nspell), out-of-vocabulary = flagged"
+  },
+  "vetoListSize": 1740,
+  "flagRates": {
+    "dev": {
+      "corpus": "Leipzig Bengali News 2020 (100K sentences) — development set",
+      "tokens": 1246125,
+      "types": 72387,
+      "systems": {
+        "A": {
+          "flaggedTypes": 3312,
+          "flaggedTokens": 40612,
+          "per1000": 32.591,
+          "errorPer1000": 3.874
+        },
+        "B": {
+          "flaggedTypes": 2374,
+          "flaggedTokens": 22853,
+          "per1000": 18.339,
+          "errorPer1000": 3.213
+        },
+        "C": {
+          "flaggedTypes": 1609,
+          "flaggedTokens": 3809,
+          "per1000": 3.057,
+          "errorPer1000": 1.327
+        },
+        "D": {
+          "flaggedTypes": 1101,
+          "flaggedTokens": 2488,
+          "per1000": 1.997,
+          "errorPer1000": 1.031
+        },
+        "E": {
+          "flaggedTypes": 1153,
+          "flaggedTokens": 2592,
+          "per1000": 2.08,
+          "errorPer1000": 1.07
+        },
+        "F": {
+          "flaggedTypes": 553,
+          "flaggedTokens": 1794,
+          "per1000": 1.44,
+          "errorPer1000": 0.882
+        },
+        "H": {
+          "flaggedTypes": 31963,
+          "flaggedTokens": 108725,
+          "per1000": 87.25
+        }
+      }
+    },
+    "test": {
+      "corpus": "Leipzig Bengali Wikipedia 2021 (100K sentences) — held-out test set",
+      "tokens": 1216314,
+      "types": 125741,
+      "systems": {
+        "A": {
+          "flaggedTypes": 6523,
+          "flaggedTokens": 35805,
+          "per1000": 29.437,
+          "errorPer1000": 5.888
+        },
+        "B": {
+          "flaggedTypes": 4922,
+          "flaggedTokens": 16645,
+          "per1000": 13.685,
+          "errorPer1000": 4.78
+        },
+        "C": {
+          "flaggedTypes": 3946,
+          "flaggedTokens": 7598,
+          "per1000": 6.247,
+          "errorPer1000": 2.432
+        },
+        "D": {
+          "flaggedTypes": 3204,
+          "flaggedTokens": 4896,
+          "per1000": 4.025,
+          "errorPer1000": 1.593
+        },
+        "E": {
+          "flaggedTypes": 3289,
+          "flaggedTokens": 5122,
+          "per1000": 4.211,
+          "errorPer1000": 1.704
+        },
+        "F": {
+          "flaggedTypes": 1053,
+          "flaggedTokens": 1872,
+          "per1000": 1.539,
+          "errorPer1000": 0.85
+        },
+        "H": {
+          "flaggedTypes": 76566,
+          "flaggedTokens": 157927,
+          "per1000": 129.841
+        }
+      }
+    },
+    "fresh": {
+      "corpus": "Leipzig Bengali Newscrawl 2017 (100K sentences) — fresh test set, unseen during development",
+      "tokens": 1264496,
+      "types": 97897,
+      "systems": {
+        "A": {
+          "flaggedTypes": 4057,
+          "flaggedTokens": 27032,
+          "per1000": 21.378,
+          "errorPer1000": 4.334
+        },
+        "B": {
+          "flaggedTypes": 2901,
+          "flaggedTokens": 14799,
+          "per1000": 11.703,
+          "errorPer1000": 3.416
+        },
+        "C": {
+          "flaggedTypes": 2065,
+          "flaggedTokens": 4172,
+          "per1000": 3.299,
+          "errorPer1000": 1.064
+        },
+        "D": {
+          "flaggedTypes": 1387,
+          "flaggedTokens": 2188,
+          "per1000": 1.73,
+          "errorPer1000": 0.56
+        },
+        "E": {
+          "flaggedTypes": 1429,
+          "flaggedTokens": 2314,
+          "per1000": 1.83,
+          "errorPer1000": 0.62
+        },
+        "F": {
+          "flaggedTypes": 506,
+          "flaggedTokens": 878,
+          "per1000": 0.694,
+          "errorPer1000": 0.355
+        },
+        "H": {
+          "flaggedTypes": 45025,
+          "flaggedTokens": 110079,
+          "per1000": 87.054
+        }
+      }
+    }
+  },
+  "benchmark": {
+    "minFreq": 3,
+    "all": {
+      "n": 3130,
+      "tokens": 81271,
+      "res": {
+        "A": {
+          "recall": 40.415335463258785,
+          "recallTok": 40.79930110371473,
+          "discriminative": 39.329073482428115,
+          "correction": 39.329073482428115,
+          "correctionTok": 40.51383642381661,
+          "correctedOfDetected": 97.31225296442688
+        },
+        "B": {
+          "recall": 39.64856230031949,
+          "recallTok": 40.533523643119935,
+          "discriminative": 39.13738019169329,
+          "correction": 39.04153354632588,
+          "correctionTok": 40.33542099888029,
+          "correctedOfDetected": 98.46897663174859
+        },
+        "C": {
+          "recall": 41.405750798722046,
+          "recallTok": 45.11572393596732,
+          "discriminative": 40.894568690095845,
+          "correction": 40.798722044728436,
+          "correctionTok": 44.91762129172768,
+          "correctedOfDetected": 98.53395061728395
+        },
+        "D": {
+          "recall": 40.35143769968051,
+          "recallTok": 44.44143667482866,
+          "discriminative": 40.063897763578275,
+          "correction": 39.7444089456869,
+          "correctionTok": 44.24333403058902,
+          "correctedOfDetected": 98.49564528899445
+        },
+        "E": {
+          "recall": 40.543130990415335,
+          "recallTok": 44.585399465984175,
+          "discriminative": 40.2555910543131,
+          "correction": 39.936102236421725,
+          "correctionTok": 44.387296821744535,
+          "correctedOfDetected": 98.50275807722616
+        },
+        "F": {
+          "recall": 40,
+          "recallTok": 44.32823516383458,
+          "discriminative": 39.712460063897765,
+          "correction": 39.52076677316294,
+          "correctionTok": 44.16704605578866,
+          "correctedOfDetected": 98.80191693290735
+        },
+        "H": {
+          "recall": 95.07987220447285,
+          "recallTok": 94.82472222564014,
+          "discriminative": 72.1405750798722
+        }
+      }
+    },
+    "sha": {
+      "n": 1748,
+      "tokens": 47283,
+      "res": {
+        "A": {
+          "recall": 13.329519450800916,
+          "recallTok": 8.294735951610516,
+          "discriminative": 12.128146453089245,
+          "correction": 12.128146453089245,
+          "correctionTok": 7.994416597931603,
+          "correctedOfDetected": 90.98712446351931
+        },
+        "B": {
+          "recall": 12.757437070938215,
+          "recallTok": 8.188989700315124,
+          "discriminative": 12.185354691075515,
+          "correction": 12.185354691075515,
+          "correctionTok": 8.002876298035234,
+          "correctedOfDetected": 95.51569506726457
+        },
+        "C": {
+          "recall": 14.702517162471397,
+          "recallTok": 14.485121502442738,
+          "discriminative": 14.130434782608695,
+          "correction": 14.130434782608695,
+          "correctionTok": 14.29900810016285,
+          "correctedOfDetected": 96.10894941634241
+        },
+        "D": {
+          "recall": 14.702517162471397,
+          "recallTok": 14.485121502442738,
+          "discriminative": 14.416475972540045,
+          "correction": 14.130434782608695,
+          "correctionTok": 14.29900810016285,
+          "correctedOfDetected": 96.10894941634241
+        },
+        "E": {
+          "recall": 14.702517162471397,
+          "recallTok": 14.485121502442738,
+          "discriminative": 14.416475972540045,
+          "correction": 14.130434782608695,
+          "correctionTok": 14.29900810016285,
+          "correctedOfDetected": 96.10894941634241
+        },
+        "F": {
+          "recall": 14.530892448512585,
+          "recallTok": 14.428018526743227,
+          "discriminative": 14.244851258581235,
+          "correction": 14.130434782608695,
+          "correctionTok": 14.29900810016285,
+          "correctedOfDetected": 97.24409448818898
+        },
+        "H": {
+          "recall": 97.1395881006865,
+          "recallTok": 94.4673561322251,
+          "discriminative": 72.36842105263158
+        }
+      }
+    },
+    "nna": {
+      "n": 1382,
+      "tokens": 33988,
+      "res": {
+        "A": {
+          "recall": 74.67438494934876,
+          "recallTok": 86.01859479816406,
+          "discriminative": 73.73371924746743,
+          "correction": 73.73371924746743,
+          "correctionTok": 85.75379545722019,
+          "correctedOfDetected": 98.74031007751938
+        },
+        "B": {
+          "recall": 73.66136034732273,
+          "recallTok": 85.5301871248676,
+          "discriminative": 73.22720694645442,
+          "correction": 73.01013024602027,
+          "correctionTok": 85.31540543721313,
+          "correctedOfDetected": 99.11591355599214
+        },
+        "C": {
+          "recall": 75.1808972503618,
+          "recallTok": 87.72802165470166,
+          "discriminative": 74.74674384949348,
+          "correction": 74.52966714905934,
+          "correctionTok": 87.5132399670472,
+          "correctedOfDetected": 99.13378248315688
+        },
+        "D": {
+          "recall": 72.7930535455861,
+          "recallTok": 86.11568788984347,
+          "discriminative": 72.50361794500724,
+          "correction": 72.14182344428365,
+          "correctionTok": 85.900906202189,
+          "correctedOfDetected": 99.10536779324056
+        },
+        "E": {
+          "recall": 73.22720694645442,
+          "recallTok": 86.4599270330705,
+          "discriminative": 72.93777134587555,
+          "correction": 72.57597684515196,
+          "correctionTok": 86.24514534541603,
+          "correctedOfDetected": 99.11067193675889
+        },
+        "F": {
+          "recall": 72.21418234442837,
+          "recallTok": 85.92444392138401,
+          "discriminative": 71.9247467438495,
+          "correction": 71.63531114327063,
+          "correctionTok": 85.71848887842768,
+          "correctedOfDetected": 99.19839679358718
+        },
+        "H": {
+          "recall": 92.47467438494935,
+          "recallTok": 95.32187830999176,
+          "discriminative": 71.85238784370478
+        }
+      }
+    },
+    "governed": {
+      "n": 1248,
+      "tokens": 33034,
+      "res": {
+        "A": {
+          "recall": 100,
+          "recallTok": 100,
+          "discriminative": 98.63782051282051,
+          "correction": 98.63782051282051,
+          "correctionTok": 99.67306411575952,
+          "correctedOfDetected": 98.63782051282051
+        },
+        "B": {
+          "recall": 99.03846153846153,
+          "recallTok": 99.53078646243264,
+          "discriminative": 98.15705128205128,
+          "correction": 97.91666666666667,
+          "correctionTok": 99.23412241932554,
+          "correctedOfDetected": 98.86731391585761
+        },
+        "C": {
+          "recall": 96.9551282051282,
+          "recallTok": 97.8446449113035,
+          "discriminative": 96.07371794871794,
+          "correction": 95.83333333333333,
+          "correctionTok": 97.5479808681964,
+          "correctedOfDetected": 98.84297520661157
+        },
+        "D": {
+          "recall": 94.31089743589743,
+          "recallTok": 96.1857480171944,
+          "discriminative": 93.6698717948718,
+          "correction": 93.18910256410257,
+          "correctionTok": 95.8890839740873,
+          "correctedOfDetected": 98.81053525913339
+        },
+        "E": {
+          "recall": 94.79166666666667,
+          "recallTok": 96.53992855845493,
+          "discriminative": 94.15064102564102,
+          "correction": 93.6698717948718,
+          "correctionTok": 96.24326451534782,
+          "correctedOfDetected": 98.81656804733728
+        },
+        "F": {
+          "recall": 93.6698717948718,
+          "recallTok": 95.98898104982744,
+          "discriminative": 93.02884615384616,
+          "correction": 92.62820512820512,
+          "correctionTok": 95.70139855906037,
+          "correctedOfDetected": 98.88793840889649
+        },
+        "H": {
+          "recall": 96.875,
+          "recallTok": 98.09590119271054,
+          "discriminative": 74.9198717948718
+        }
+      }
+    },
+    "notGoverned": {
+      "n": 1882,
+      "tokens": 48237,
+      "res": {
+        "A": {
+          "recall": 0.9032943676939427,
+          "recallTok": 0.25706407944109294,
+          "discriminative": 0,
+          "correction": 0,
+          "correctionTok": 0,
+          "correctedOfDetected": 0
+        },
+        "B": {
+          "recall": 0.26567481402763016,
+          "recallTok": 0.13060513713539398,
+          "discriminative": 0,
+          "correction": 0,
+          "correctionTok": 0,
+          "correctedOfDetected": 0
+        },
+        "C": {
+          "recall": 4.569606801275239,
+          "recallTok": 9.005535170097643,
+          "discriminative": 4.3039319872476085,
+          "correction": 4.3039319872476085,
+          "correctionTok": 8.874930032962249,
+          "correctedOfDetected": 94.18604651162791
+        },
+        "D": {
+          "recall": 4.569606801275239,
+          "recallTok": 9.005535170097643,
+          "discriminative": 4.516471838469713,
+          "correction": 4.3039319872476085,
+          "correctionTok": 8.874930032962249,
+          "correctedOfDetected": 94.18604651162791
+        },
+        "E": {
+          "recall": 4.569606801275239,
+          "recallTok": 9.005535170097643,
+          "discriminative": 4.516471838469713,
+          "correction": 4.3039319872476085,
+          "correctionTok": 8.874930032962249,
+          "correctedOfDetected": 94.18604651162791
+        },
+        "F": {
+          "recall": 4.410201912858661,
+          "recallTok": 8.94956153989676,
+          "discriminative": 4.357066950053135,
+          "correction": 4.3039319872476085,
+          "correctionTok": 8.874930032962249,
+          "correctedOfDetected": 97.59036144578313
+        },
+        "H": {
+          "recall": 93.8894792773645,
+          "recallTok": 92.58453054709041,
+          "discriminative": 70.29755579171095
+        }
+      }
+    },
+    "governedNonReal": {
+      "n": 1124,
+      "tokens": 22216,
+      "res": {
+        "A": {
+          "recall": 100,
+          "recallTok": 100,
+          "discriminative": 98.48754448398577,
+          "correction": 98.48754448398577,
+          "correctionTok": 99.51386388188693,
+          "correctedOfDetected": 98.48754448398577
+        },
+        "B": {
+          "recall": 99.28825622775801,
+          "recallTok": 99.58138278718042,
+          "discriminative": 98.30960854092527,
+          "correction": 98.04270462633453,
+          "correctionTok": 99.14025927259632,
+          "correctedOfDetected": 98.74551971326164
+        },
+        "C": {
+          "recall": 98.04270462633453,
+          "recallTok": 98.20849837954627,
+          "discriminative": 97.06405693950178,
+          "correction": 96.79715302491103,
+          "correctionTok": 97.76737486496219,
+          "correctedOfDetected": 98.72958257713249
+        },
+        "D": {
+          "recall": 97.41992882562278,
+          "recallTok": 98.00144040331293,
+          "discriminative": 96.70818505338079,
+          "correction": 96.17437722419929,
+          "correctionTok": 97.56031688872885,
+          "correctedOfDetected": 98.72146118721462
+        },
+        "E": {
+          "recall": 98.04270462633453,
+          "recallTok": 98.20849837954627,
+          "discriminative": 97.33096085409252,
+          "correction": 96.79715302491103,
+          "correctionTok": 97.76737486496219,
+          "correctedOfDetected": 98.72958257713249
+        },
+        "F": {
+          "recall": 96.79715302491103,
+          "recallTok": 97.7223622614332,
+          "discriminative": 96.08540925266904,
+          "correction": 95.64056939501779,
+          "correctionTok": 97.29474252790781,
+          "correctedOfDetected": 98.80514705882354
+        },
+        "H": {
+          "recall": 100,
+          "recallTok": 100,
+          "discriminative": 76.42348754448399
+        }
+      }
+    },
+    "realWord": {
+      "n": 311,
+      "tokens": 17635,
+      "res": {
+        "A": {
+          "recall": 40.51446945337621,
+          "recallTok": 61.37794159342217,
+          "discriminative": 39.87138263665595,
+          "correction": 39.87138263665595,
+          "correctionTok": 61.343918344201875,
+          "correctedOfDetected": 98.41269841269842
+        },
+        "B": {
+          "recall": 38.90675241157556,
+          "recallTok": 61.00935639353558,
+          "discriminative": 38.58520900321543,
+          "correction": 38.58520900321543,
+          "correctionTok": 60.992344768925435,
+          "correctedOfDetected": 99.17355371900827
+        },
+        "C": {
+          "recall": 38.58520900321543,
+          "recallTok": 62.70484831301389,
+          "discriminative": 38.263665594855304,
+          "correction": 38.263665594855304,
+          "correctionTok": 62.68783668840374,
+          "correctedOfDetected": 99.16666666666667
+        },
+        "D": {
+          "recall": 30.225080385852092,
+          "recallTok": 59.85823646158208,
+          "discriminative": 29.90353697749196,
+          "correction": 29.90353697749196,
+          "correctionTok": 59.84122483697193,
+          "correctedOfDetected": 98.93617021276596
+        },
+        "E": {
+          "recall": 29.90353697749196,
+          "recallTok": 60.260844910688974,
+          "discriminative": 29.581993569131832,
+          "correction": 29.581993569131832,
+          "correctionTok": 60.24383328607882,
+          "correctedOfDetected": 98.9247311827957
+        },
+        "F": {
+          "recall": 29.90353697749196,
+          "recallTok": 59.84122483697193,
+          "discriminative": 29.581993569131832,
+          "correction": 29.581993569131832,
+          "correctionTok": 59.824213212361784,
+          "correctedOfDetected": 98.9247311827957
+        },
+        "H": {
+          "recall": 50.48231511254019,
+          "recallTok": 76.14970229656932,
+          "discriminative": 42.443729903536976
+        }
+      }
+    },
+    "coverage": {
+      "pairs": 3130,
+      "shaPairs": 1748,
+      "nnaPairs": 1382,
+      "shaGoverned": 12.471395881006865,
+      "nnaGoverned": 74.52966714905934,
+      "realWordShare": 9.936102236421725
+    },
+    "correctionComparison": {
+      "sampleSize": 1256,
+      "detectedByBoth": 1256,
+      "hunspellTop1": 69.18789808917198,
+      "hunspellTop3": 71.3375796178344,
+      "hybridTop1": 98.48726114649682,
+      "hunspellSuggestMsPerWord": 74.7
+    }
+  },
+  "benchmarkFresh": {
+    "minFreq": 3,
+    "all": {
+      "n": 2629,
+      "tokens": 73595,
+      "res": {
+        "A": {
+          "recall": 37.35260555344237,
+          "recallTok": 34.61919967389089,
+          "discriminative": 36.62989729935337,
+          "correction": 36.62989729935337,
+          "correctionTok": 34.268632379917115,
+          "correctedOfDetected": 98.06517311608961
+        },
+        "B": {
+          "recall": 36.24952453404336,
+          "recallTok": 34.075684489435424,
+          "discriminative": 35.98326359832636,
+          "correction": 35.94522632179536,
+          "correctionTok": 33.9941572117671,
+          "correctedOfDetected": 99.16054564533053
+        },
+        "C": {
+          "recall": 38.91213389121339,
+          "recallTok": 42.039540729669135,
+          "discriminative": 38.68391023202739,
+          "correction": 38.60783567896539,
+          "correctionTok": 41.95801345200081,
+          "correctedOfDetected": 99.21798631476051
+        },
+        "D": {
+          "recall": 37.77101559528338,
+          "recallTok": 41.25416128813099,
+          "discriminative": 37.69494104222138,
+          "correction": 37.46671738303537,
+          "correctionTok": 41.172634010462666,
+          "correctedOfDetected": 99.19436052366567
+        },
+        "E": {
+          "recall": 37.96120197793838,
+          "recallTok": 41.376452204633466,
+          "discriminative": 37.88512742487638,
+          "correction": 37.65690376569037,
+          "correctionTok": 41.294924926965145,
+          "correctedOfDetected": 99.19839679358718
+        },
+        "F": {
+          "recall": 37.54279193609737,
+          "recallTok": 41.19029825395747,
+          "discriminative": 37.50475465956637,
+          "correction": 37.35260555344237,
+          "correctionTok": 41.15496976696787,
+          "correctedOfDetected": 99.49341438703141
+        },
+        "H": {
+          "recall": 95.47356409281096,
+          "recallTok": 95.52007609212582,
+          "discriminative": 81.36173449980981
+        }
+      }
+    },
+    "sha": {
+      "n": 1530,
+      "tokens": 47101,
+      "res": {
+        "A": {
+          "recall": 11.96078431372549,
+          "recallTok": 8.685590539478993,
+          "discriminative": 11.11111111111111,
+          "correction": 11.11111111111111,
+          "correctionTok": 8.1887858007261,
+          "correctedOfDetected": 92.89617486338798
+        },
+        "B": {
+          "recall": 11.437908496732026,
+          "recallTok": 8.294940659433982,
+          "discriminative": 11.176470588235293,
+          "correction": 11.176470588235293,
+          "correctionTok": 8.19727818942273,
+          "correctedOfDetected": 97.71428571428571
+        },
+        "C": {
+          "recall": 13.790849673202615,
+          "recallTok": 17.18434852763211,
+          "discriminative": 13.529411764705882,
+          "correction": 13.529411764705882,
+          "correctionTok": 17.086686057620856,
+          "correctedOfDetected": 98.10426540284361
+        },
+        "D": {
+          "recall": 13.790849673202615,
+          "recallTok": 17.18434852763211,
+          "discriminative": 13.790849673202615,
+          "correction": 13.529411764705882,
+          "correctionTok": 17.086686057620856,
+          "correctedOfDetected": 98.10426540284361
+        },
+        "E": {
+          "recall": 13.790849673202615,
+          "recallTok": 17.18434852763211,
+          "discriminative": 13.790849673202615,
+          "correction": 13.529411764705882,
+          "correctionTok": 17.086686057620856,
+          "correctedOfDetected": 98.10426540284361
+        },
+        "F": {
+          "recall": 13.594771241830065,
+          "recallTok": 17.11216322371075,
+          "discriminative": 13.594771241830065,
+          "correction": 13.529411764705882,
+          "correctionTok": 17.086686057620856,
+          "correctedOfDetected": 99.51923076923077
+        },
+        "H": {
+          "recall": 97.51633986928104,
+          "recallTok": 96.13808624020722,
+          "discriminative": 81.50326797385621
+        }
+      }
+    },
+    "nna": {
+      "n": 1099,
+      "tokens": 26494,
+      "res": {
+        "A": {
+          "recall": 72.7024567788899,
+          "recallTok": 80.72393749528194,
+          "discriminative": 72.1565059144677,
+          "correction": 72.1565059144677,
+          "correctionTok": 80.63335094738432,
+          "correctedOfDetected": 99.24906132665832
+        },
+        "B": {
+          "recall": 70.7916287534122,
+          "recallTok": 79.90865856420322,
+          "discriminative": 70.51865332120109,
+          "correction": 70.42766151046406,
+          "correctionTok": 79.85581641126292,
+          "correctedOfDetected": 99.48586118251929
+        },
+        "C": {
+          "recall": 73.88535031847134,
+          "recallTok": 86.22707028006342,
+          "discriminative": 73.70336669699726,
+          "correction": 73.5213830755232,
+          "correctionTok": 86.17422812712313,
+          "correctedOfDetected": 99.50738916256158
+        },
+        "D": {
+          "recall": 71.15559599636033,
+          "recallTok": 84.04544425152865,
+          "discriminative": 70.97361237488626,
+          "correction": 70.7916287534122,
+          "correctionTok": 83.99260209858836,
+          "correctedOfDetected": 99.48849104859335
+        },
+        "E": {
+          "recall": 71.61055505004549,
+          "recallTok": 84.38514380614478,
+          "discriminative": 71.42857142857143,
+          "correction": 71.24658780709736,
+          "correctionTok": 84.3323016532045,
+          "correctedOfDetected": 99.49174078780177
+        },
+        "F": {
+          "recall": 70.88262056414922,
+          "recallTok": 83.99637653808409,
+          "discriminative": 70.7916287534122,
+          "correction": 70.51865332120109,
+          "correctionTok": 83.9435343851438,
+          "correctedOfDetected": 99.48652118100128
+        },
+        "H": {
+          "recall": 92.62966333030027,
+          "recallTok": 94.42137842530384,
+          "discriminative": 81.16469517743403
+        }
+      }
+    },
+    "governed": {
+      "n": 967,
+      "tokens": 25243,
+      "res": {
+        "A": {
+          "recall": 100,
+          "recallTok": 100,
+          "discriminative": 99.58634953464323,
+          "correction": 99.58634953464323,
+          "correctionTok": 99.90888563166027,
+          "correctedOfDetected": 99.58634953464323
+        },
+        "B": {
+          "recall": 98.03516028955532,
+          "recallTok": 99.183932179218,
+          "discriminative": 97.82833505687694,
+          "correction": 97.72492244053774,
+          "correctionTok": 99.10866378798083,
+          "correctedOfDetected": 99.68354430379746
+        },
+        "C": {
+          "recall": 96.58738366080662,
+          "recallTok": 98.4154022897437,
+          "discriminative": 96.38055842812823,
+          "correction": 96.17373319544984,
+          "correctionTok": 98.32428792140395,
+          "correctedOfDetected": 99.57173447537473
+        },
+        "D": {
+          "recall": 93.48500517063081,
+          "recallTok": 96.12565859842333,
+          "discriminative": 93.38159255429163,
+          "correction": 93.07135470527405,
+          "correctionTok": 96.03454423008358,
+          "correctedOfDetected": 99.5575221238938
+        },
+        "E": {
+          "recall": 94.00206825232678,
+          "recallTok": 96.482193083231,
+          "discriminative": 93.8986556359876,
+          "correction": 93.58841778697001,
+          "correctionTok": 96.39107871489125,
+          "correctedOfDetected": 99.55995599559957
+        },
+        "F": {
+          "recall": 93.17476732161323,
+          "recallTok": 96.07415917284,
+          "discriminative": 93.07135470527405,
+          "correction": 92.76111685625646,
+          "correctionTok": 95.98304480450025,
+          "correctedOfDetected": 99.55604883462819
+        },
+        "H": {
+          "recall": 96.38055842812823,
+          "recallTok": 97.45672067503862,
+          "discriminative": 86.76318510858324
+        }
+      }
+    },
+    "notGoverned": {
+      "n": 1662,
+      "tokens": 48352,
+      "res": {
+        "A": {
+          "recall": 0.9025270758122743,
+          "recallTok": 0.4860191925876903,
+          "discriminative": 0,
+          "correction": 0,
+          "correctionTok": 0,
+          "correctedOfDetected": 0
+        },
+        "B": {
+          "recall": 0.3008423586040915,
+          "recallTok": 0.08479483785572468,
+          "discriminative": 0,
+          "correction": 0,
+          "correctionTok": 0,
+          "correctedOfDetected": 0
+        },
+        "C": {
+          "recall": 5.354993983152828,
+          "recallTok": 12.607544672402383,
+          "discriminative": 5.114320096269555,
+          "correction": 5.114320096269555,
+          "correctionTok": 12.531022501654533,
+          "correctedOfDetected": 95.50561797752809
+        },
+        "D": {
+          "recall": 5.354993983152828,
+          "recallTok": 12.607544672402383,
+          "discriminative": 5.29482551143201,
+          "correction": 5.114320096269555,
+          "correctionTok": 12.531022501654533,
+          "correctedOfDetected": 95.50561797752809
+        },
+        "E": {
+          "recall": 5.354993983152828,
+          "recallTok": 12.607544672402383,
+          "discriminative": 5.29482551143201,
+          "correction": 5.114320096269555,
+          "correctionTok": 12.531022501654533,
+          "correctedOfDetected": 95.50561797752809
+        },
+        "F": {
+          "recall": 5.174488567990373,
+          "recallTok": 12.53722700198544,
+          "discriminative": 5.174488567990373,
+          "correction": 5.114320096269555,
+          "correctionTok": 12.531022501654533,
+          "correctedOfDetected": 98.83720930232558
+        },
+        "H": {
+          "recall": 94.94584837545126,
+          "recallTok": 94.50901720714758,
+          "discriminative": 78.21901323706378
+        }
+      }
+    },
+    "governedNonReal": {
+      "n": 893,
+      "tokens": 16090,
+      "res": {
+        "A": {
+          "recall": 100,
+          "recallTok": 100,
+          "discriminative": 99.55207166853303,
+          "correction": 99.55207166853303,
+          "correctionTok": 99.85705407085146,
+          "correctedOfDetected": 99.55207166853303
+        },
+        "B": {
+          "recall": 98.65621500559911,
+          "recallTok": 99.71410814170292,
+          "discriminative": 98.43225083986562,
+          "correction": 98.32026875699889,
+          "correctionTok": 99.59602237414543,
+          "correctedOfDetected": 99.6594778660613
+        },
+        "C": {
+          "recall": 97.98432250839866,
+          "recallTok": 99.2541951522685,
+          "discriminative": 97.76035834266517,
+          "correction": 97.5363941769317,
+          "correctionTok": 99.11124922311996,
+          "correctedOfDetected": 99.54285714285714
+        },
+        "D": {
+          "recall": 97.20044792833147,
+          "recallTok": 98.52703542573026,
+          "discriminative": 97.08846584546473,
+          "correction": 96.7525195968645,
+          "correctionTok": 98.38408949658172,
+          "correctedOfDetected": 99.53917050691244
+        },
+        "E": {
+          "recall": 97.98432250839866,
+          "recallTok": 99.2541951522685,
+          "discriminative": 97.87234042553192,
+          "correction": 97.5363941769317,
+          "correctionTok": 99.11124922311996,
+          "correctedOfDetected": 99.54285714285714
+        },
+        "F": {
+          "recall": 96.86450167973125,
+          "recallTok": 98.44623990055935,
+          "discriminative": 96.7525195968645,
+          "correction": 96.41657334826428,
+          "correctionTok": 98.30329397141081,
+          "correctedOfDetected": 99.53757225433526
+        },
+        "H": {
+          "recall": 100,
+          "recallTok": 100,
+          "discriminative": 89.80963045912654
+        }
+      }
+    },
+    "realWord": {
+      "n": 180,
+      "tokens": 12879,
+      "res": {
+        "A": {
+          "recall": 41.111111111111114,
+          "recallTok": 71.06918238993711,
+          "discriminative": 41.111111111111114,
+          "correction": 41.111111111111114,
+          "correctionTok": 71.06918238993711,
+          "correctedOfDetected": 100
+        },
+        "B": {
+          "recall": 37.22222222222222,
+          "recallTok": 69.82684991070735,
+          "discriminative": 37.22222222222222,
+          "correction": 37.22222222222222,
+          "correctionTok": 69.82684991070735,
+          "correctedOfDetected": 100
+        },
+        "C": {
+          "recall": 37.22222222222222,
+          "recallTok": 72.99479773274322,
+          "discriminative": 37.22222222222222,
+          "correction": 37.22222222222222,
+          "correctionTok": 72.99479773274322,
+          "correctedOfDetected": 100
+        },
+        "D": {
+          "recall": 24.444444444444443,
+          "recallTok": 69.4153272769625,
+          "discriminative": 24.444444444444443,
+          "correction": 24.444444444444443,
+          "correctionTok": 69.4153272769625,
+          "correctedOfDetected": 100
+        },
+        "E": {
+          "recall": 23.333333333333332,
+          "recallTok": 69.20568367109247,
+          "discriminative": 23.333333333333332,
+          "correction": 23.333333333333332,
+          "correctionTok": 69.20568367109247,
+          "correctedOfDetected": 100
+        },
+        "F": {
+          "recall": 24.444444444444443,
+          "recallTok": 69.4153272769625,
+          "discriminative": 24.444444444444443,
+          "correction": 24.444444444444443,
+          "correctionTok": 69.4153272769625,
+          "correctedOfDetected": 100
+        },
+        "H": {
+          "recall": 33.888888888888886,
+          "recallTok": 74.40018634987189,
+          "discriminative": 31.666666666666668
+        }
+      }
+    },
+    "coverage": {
+      "pairs": 2629,
+      "shaPairs": 1530,
+      "nnaPairs": 1099,
+      "shaGoverned": 11.241830065359476,
+      "nnaGoverned": 72.33848953594176,
+      "realWordShare": 6.846709775580068
+    }
+  },
+  "foreignModel": {
+    "trainedOn": "Hunspell bn_BD stems + development corpus (Leipzig news 2020) only",
+    "positives": 1942,
+    "negatives": 4502,
+    "features": 7709,
+    "heldOut": {
+      "foreignSuppressedPct": 80.98,
+      "nativeErrorsSuppressedPct": 3
+    }
+  },
+  "automaton": {
+    "typesChecked": 296025,
+    "mismatches": 0,
+    "mismatchExamples": []
+  },
+  "speed": {
+    "tokens": 1216314,
+    "seconds": 2.21,
+    "tokensPerSecond": 551322
+  },
+  "annotation": {
+    "dFlaggedTypes": 3204,
+    "sampleTop": 100,
+    "sampleRandom": 100,
+    "vetoedTypes": 742,
+    "freshDFlaggedTypes": 1387
+  }
+}

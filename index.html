@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>বাংলা বানান যাচাই — ষত্ব ও ণত্ব বিধান</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap">
+      <h1>বাংলা বানান যাচাই</h1>
+      <p class="lead">ষত্ব ও ণত্ব বিধানের নিয়ম দিয়ে বাংলা লেখার বানান যাচাই করে। কোন নিয়মে ভুল, সেটাও বলে দেয়।</p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="panes">
+      <div class="pane">
+        <div class="pane-head">
+          <label for="input"><b>আপনার লেখা</b></label>
+          <div class="actions">
+            <button type="button" id="btn-sample" class="btn ghost">উদাহরণ বসান</button>
+            <button type="button" id="btn-open" class="btn ghost">ফাইল খুলুন (.txt)</button>
+            <button type="button" id="btn-clear" class="btn ghost">মুছে ফেলুন</button>
+            <input type="file" id="file-input" accept=".txt,text/plain" hidden>
+          </div>
+        </div>
+        <textarea id="input" spellcheck="false" placeholder="এখানে বাংলা লিখুন বা paste করুন…"></textarea>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head">
+          <b>ফলাফল</b>
+          <div class="actions">
+            <button type="button" id="btn-fix-all" class="btn primary">সব নিশ্চিত ভুল ঠিক করুন</button>
+            <button type="button" id="btn-copy" class="btn ghost">লেখা কপি</button>
+            <button type="button" id="btn-csv" class="btn ghost">রিপোর্ট (CSV)</button>
+          </div>
+        </div>
+        <div id="output" class="output" aria-live="polite"></div>
+        <div id="stats" class="stats"></div>
+      </div>
+    </section>
+
+    <section class="legend">
+      <span><mark class="error">লাল দাগ</mark> নিশ্চিত ভুল</span>
+      <span><mark class="warning">হলুদ দাগ</mark> সম্ভাব্য ভুল (শুধু তৎসম শব্দে নিয়মটা খাটে)</span>
+      <span>দাগ দেওয়া শব্দে চাপলে নিচে তার ব্যাখ্যা দেখাবে।</span>
+    </section>
+
+    <section>
+      <h2>ভুলের তালিকা</h2>
+      <div id="issues" class="issues"></div>
+    </section>
+
+    <section>
+      <h2>ব্যক্তিগত অভিধান</h2>
+      <p class="muted">যে শব্দগুলো ভুল নয় বলে চিহ্নিত করেছেন (নাম, বিদেশি শব্দ)। এগুলো এই browser-এ জমা থাকে।</p>
+      <div id="personal" class="chips"></div>
+    </section>
+
+    <section class="rules">
+      <h2>যে নিয়মগুলো যাচাই হয়</h2>
+      <div id="rules"></div>
+      <p class="muted">ব্যতিক্রম: নিত্য-ষ শব্দ (আষাঢ়, ভাষা, মানুষ), বিদেশি শব্দ (নার্স, কোর্স, ইন্টারনেট),
+        তদ্ভব শব্দ (ধরন, রানি), সমাস (দুর্নীতি, রবীন্দ্রনাথ) আর ক্রিয়াপদ (করেন, পারবেন)।
+        শ সঠিক থাকলে (দর্শন, স্পর্শ) কিছু ধরা হয় না।</p>
+    </section>
+  </main>
+
+  <footer class="wrap foot">
+    পদ্ধতি: নিয়ম ভুল খোঁজে, আর একটা অভিধান-ভিত্তিক তালিকা (Hunspell bn_BD থেকে তৈরি) ও একটা
+    বিদেশি শব্দ চেনার মডেল নাম আর বিদেশি শব্দে মিথ্যা দাগ আটকায়। ধারণা: Theory of Computation কোর্সে বাংলা ষত্ব বিধানের context-free grammar থেকে।
+    বিস্তারিত: <code>docs/grammar.md</code>, মূল্যায়ন: <code>results/evaluation.md</code>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/veto-data.js"></script>
+  <script src="js/foreign-model.js"></script>
+  <script src="js/spellchecker.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

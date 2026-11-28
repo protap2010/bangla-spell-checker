@@ -1,0 +1,38 @@
+{
+  "corpus": "Leipzig Bengali News 2020 (100K sentences) — development set",
+  "sentences": 100000,
+  "tokens": 1246125,
+  "types": 72387,
+  "flaggedTypes": 1101,
+  "flaggedTokens": 2488,
+  "flagsPer1000Tokens": 1.997,
+  "errorTokens": 1285,
+  "warningTokens": 1203,
+  "byRule": {
+    "N1": {
+      "types": 349,
+      "tokens": 874
+    },
+    "D": {
+      "types": 43,
+      "tokens": 302
+    },
+    "N2": {
+      "types": 627,
+      "tokens": 1205
+    },
+    "S1": {
+      "types": 10,
+      "tokens": 13
+    },
+    "S2": {
+      "types": 75,
+      "tokens": 97
+    },
+    "S3": {
+      "types": 1,
+      "tokens": 1
+    }
+  },
+  "checkTimeMsForAllTypes": 388.1
+}

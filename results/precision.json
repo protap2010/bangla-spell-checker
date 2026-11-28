@@ -1,0 +1,482 @@
+{
+  "note": "Labels in results/annotated-*.tsv were produced with AI assistance and must be verified by the author (and ideally a second annotator) before publication.",
+  "wiki": {
+    "D": {
+      "population": {
+        "types": 3204,
+        "tokens": 4896,
+        "topTokens": 1045,
+        "tailTokens": 3851
+      },
+      "top": {
+        "types": 100,
+        "tokens": 1045,
+        "decidedTypes": 98,
+        "decidedTokens": 1032,
+        "tpTypes": 51,
+        "tpTokens": 530,
+        "otTypes": 1,
+        "otTokens": 5,
+        "faTypes": 46,
+        "faTokens": 497,
+        "fa": {
+          "NE": {
+            "types": 13,
+            "tokens": 97
+          },
+          "LW": {
+            "types": 26,
+            "tokens": 318
+          },
+          "CP": {
+            "types": 7,
+            "tokens": 82
+          },
+          "TB": {
+            "types": 0,
+            "tokens": 0
+          }
+        },
+        "precisionTypes": 52.04081632653061,
+        "precisionTypesCI": [
+          42.26063199448908,
+          61.66703607042743
+        ],
+        "precisionTokens": 51.35658914728682,
+        "detectionPrecisionTokens": 51.84108527131783,
+        "nativePrecisionTokens": 85.89951377633712
+      },
+      "tail": {
+        "types": 100,
+        "tokens": 120,
+        "decidedTypes": 96,
+        "decidedTokens": 116,
+        "tpTypes": 13,
+        "tpTokens": 16,
+        "otTypes": 3,
+        "otTokens": 3,
+        "faTypes": 80,
+        "faTokens": 97,
+        "fa": {
+          "NE": {
+            "types": 50,
+            "tokens": 61
+          },
+          "LW": {
+            "types": 24,
+            "tokens": 30
+          },
+          "CP": {
+            "types": 6,
+            "tokens": 6
+          },
+          "TB": {
+            "types": 0,
+            "tokens": 0
+          }
+        },
+        "precisionTypes": 13.541666666666666,
+        "precisionTypesCI": [
+          8.087629796762789,
+          21.801314290671705
+        ],
+        "precisionTokens": 13.793103448275861,
+        "detectionPrecisionTokens": 16.379310344827587,
+        "nativePrecisionTokens": 64
+      },
+      "overall": {
+        "precisionTokens": 21.81063664996427,
+        "detectionPrecisionTokens": 23.948255360796193,
+        "nativePrecisionTokens": 68.674222201036,
+        "faComposition": {
+          "NE": 56.91560457723799,
+          "LW": 35.478904029899326,
+          "CP": 7.605491392862667,
+          "TB": 0
+        }
+      }
+    },
+    "F": {
+      "population": {
+        "types": 1053,
+        "tokens": 1872,
+        "topTokens": 578,
+        "tailTokens": 1294
+      },
+      "top": {
+        "types": 57,
+        "tokens": 578,
+        "decidedTypes": 57,
+        "decidedTokens": 578,
+        "tpTypes": 51,
+        "tpTokens": 530,
+        "otTypes": 0,
+        "otTokens": 0,
+        "faTypes": 6,
+        "faTokens": 48,
+        "fa": {
+          "NE": {
+            "types": 3,
+            "tokens": 21
+          },
+          "LW": {
+            "types": 1,
+            "tokens": 15
+          },
+          "CP": {
+            "types": 2,
+            "tokens": 12
+          },
+          "TB": {
+            "types": 0,
+            "tokens": 0
+          }
+        },
+        "precisionTypes": 89.47368421052632,
+        "precisionTypesCI": [
+          78.87695089206026,
+          95.0856010460873
+        ],
+        "precisionTokens": 91.6955017301038,
+        "detectionPrecisionTokens": 91.6955017301038,
+        "nativePrecisionTokens": 97.7859778597786
+      },
+      "tail": {
+        "types": 32,
+        "tokens": 35,
+        "decidedTypes": 28,
+        "decidedTokens": 31,
+        "tpTypes": 13,
+        "tpTokens": 16,
+        "otTypes": 3,
+        "otTokens": 3,
+        "faTypes": 12,
+        "faTokens": 12,
+        "fa": {
+          "NE": {
+            "types": 7,
+            "tokens": 7
+          },
+          "LW": {
+            "types": 0,
+            "tokens": 0
+          },
+          "CP": {
+            "types": 5,
+            "tokens": 5
+          },
+          "TB": {
+            "types": 0,
+            "tokens": 0
+          }
+        },
+        "precisionTypes": 46.42857142857143,
+        "precisionTypesCI": [
+          29.531303739659588,
+          64.18760485789832
+        ],
+        "precisionTokens": 51.61290322580645,
+        "detectionPrecisionTokens": 61.29032258064516,
+        "nativePrecisionTokens": 66.66666666666667
+      },
+      "overall": {
+        "precisionTokens": 63.98883374689826,
+        "detectionPrecisionTokens": 70.6782464846981,
+        "nativePrecisionTokens": 76.27508646881341,
+        "faComposition": {
+          "NE": 56.9095769409577,
+          "LW": 3.0509065550906556,
+          "CP": 40.039516503951646,
+          "TB": 0
+        }
+      }
+    }
+  },
+  "fresh": {
+    "D": {
+      "population": {
+        "types": 1387,
+        "tokens": 2188,
+        "topTokens": 704,
+        "tailTokens": 1484
+      },
+      "top": {
+        "types": 100,
+        "tokens": 704,
+        "decidedTypes": 97,
+        "decidedTokens": 688,
+        "tpTypes": 36,
+        "tpTokens": 256,
+        "otTypes": 4,
+        "otTokens": 25,
+        "faTypes": 57,
+        "faTokens": 407,
+        "fa": {
+          "NE": {
+            "types": 32,
+            "tokens": 202
+          },
+          "LW": {
+            "types": 18,
+            "tokens": 176
+          },
+          "CP": {
+            "types": 6,
+            "tokens": 25
+          },
+          "TB": {
+            "types": 1,
+            "tokens": 4
+          }
+        },
+        "precisionTypes": 37.11340206185567,
+        "precisionTypesCI": [
+          28.162225477573223,
+          47.046418574088
+        ],
+        "precisionTokens": 37.2093023255814,
+        "detectionPrecisionTokens": 40.843023255813954,
+        "nativePrecisionTokens": 82.58064516129032
+      },
+      "tail": {
+        "types": 100,
+        "tokens": 119,
+        "decidedTypes": 96,
+        "decidedTokens": 115,
+        "tpTypes": 16,
+        "tpTokens": 23,
+        "otTypes": 4,
+        "otTokens": 4,
+        "faTypes": 76,
+        "faTokens": 88,
+        "fa": {
+          "NE": {
+            "types": 35,
+            "tokens": 40
+          },
+          "LW": {
+            "types": 22,
+            "tokens": 26
+          },
+          "CP": {
+            "types": 13,
+            "tokens": 14
+          },
+          "TB": {
+            "types": 6,
+            "tokens": 8
+          }
+        },
+        "precisionTypes": 16.666666666666668,
+        "precisionTypesCI": [
+          10.527292644504675,
+          25.371170521149715
+        ],
+        "precisionTokens": 20,
+        "detectionPrecisionTokens": 23.47826086956522,
+        "nativePrecisionTokens": 46.93877551020408
+      },
+      "overall": {
+        "precisionTokens": 25.537179541686154,
+        "detectionPrecisionTokens": 29.065460467334464,
+        "nativePrecisionTokens": 58.4067262571715,
+        "faComposition": {
+          "NE": 46.58455522971652,
+          "LW": 33.251221896383186,
+          "CP": 13.266862170087977,
+          "TB": 6.897360703812316
+        }
+      }
+    },
+    "F": {
+      "population": {
+        "types": 506,
+        "tokens": 878,
+        "topTokens": 332,
+        "tailTokens": 546
+      },
+      "top": {
+        "types": 50,
+        "tokens": 332,
+        "decidedTypes": 49,
+        "decidedTokens": 329,
+        "tpTypes": 36,
+        "tpTokens": 256,
+        "otTypes": 2,
+        "otTokens": 8,
+        "faTypes": 11,
+        "faTokens": 65,
+        "fa": {
+          "NE": {
+            "types": 4,
+            "tokens": 18
+          },
+          "LW": {
+            "types": 3,
+            "tokens": 28
+          },
+          "CP": {
+            "types": 4,
+            "tokens": 19
+          },
+          "TB": {
+            "types": 0,
+            "tokens": 0
+          }
+        },
+        "precisionTypes": 73.46938775510205,
+        "precisionTypesCI": [
+          59.73744384734165,
+          83.78886875485057
+        ],
+        "precisionTokens": 77.81155015197568,
+        "detectionPrecisionTokens": 80.24316109422493,
+        "nativePrecisionTokens": 90.45936395759718
+      },
+      "tail": {
+        "types": 28,
+        "tokens": 37,
+        "decidedTypes": 24,
+        "decidedTokens": 33,
+        "tpTypes": 15,
+        "tpTokens": 22,
+        "otTypes": 0,
+        "otTokens": 0,
+        "faTypes": 9,
+        "faTokens": 11,
+        "fa": {
+          "NE": {
+            "types": 8,
+            "tokens": 10
+          },
+          "LW": {
+            "types": 0,
+            "tokens": 0
+          },
+          "CP": {
+            "types": 1,
+            "tokens": 1
+          },
+          "TB": {
+            "types": 0,
+            "tokens": 0
+          }
+        },
+        "precisionTypes": 62.5,
+        "precisionTypesCI": [
+          42.70961903790707,
+          78.84086656636855
+        ],
+        "precisionTokens": 66.66666666666667,
+        "detectionPrecisionTokens": 66.66666666666667,
+        "nativePrecisionTokens": 95.65217391304348
+      },
+      "overall": {
+        "precisionTokens": 70.8809050688564,
+        "detectionPrecisionTokens": 71.80037526569781,
+        "nativePrecisionTokens": 93.688605683877,
+        "faComposition": {
+          "NE": 72.83319462608489,
+          "LW": 12.317203661871359,
+          "CP": 14.849601712043754,
+          "TB": 0
+        }
+      }
+    }
+  },
+  "veto": {
+    "vetoedTypes": 742,
+    "estimatedTrueErrorsAmongVetoedPct": 1.8652291105121295,
+    "vetoPrecisionPct": 98.13477088948787
+  },
+  "top": {
+    "types": 100,
+    "tokens": 1045,
+    "decidedTypes": 98,
+    "decidedTokens": 1032,
+    "tpTypes": 51,
+    "tpTokens": 530,
+    "otTypes": 1,
+    "otTokens": 5,
+    "faTypes": 46,
+    "faTokens": 497,
+    "fa": {
+      "NE": {
+        "types": 13,
+        "tokens": 97
+      },
+      "LW": {
+        "types": 26,
+        "tokens": 318
+      },
+      "CP": {
+        "types": 7,
+        "tokens": 82
+      },
+      "TB": {
+        "types": 0,
+        "tokens": 0
+      }
+    },
+    "precisionTypes": 52.04081632653061,
+    "precisionTypesCI": [
+      42.26063199448908,
+      61.66703607042743
+    ],
+    "precisionTokens": 51.35658914728682,
+    "detectionPrecisionTokens": 51.84108527131783,
+    "nativePrecisionTokens": 85.89951377633712
+  },
+  "tail": {
+    "types": 100,
+    "tokens": 120,
+    "decidedTypes": 96,
+    "decidedTokens": 116,
+    "tpTypes": 13,
+    "tpTokens": 16,
+    "otTypes": 3,
+    "otTokens": 3,
+    "faTypes": 80,
+    "faTokens": 97,
+    "fa": {
+      "NE": {
+        "types": 50,
+        "tokens": 61
+      },
+      "LW": {
+        "types": 24,
+        "tokens": 30
+      },
+      "CP": {
+        "types": 6,
+        "tokens": 6
+      },
+      "TB": {
+        "types": 0,
+        "tokens": 0
+      }
+    },
+    "precisionTypes": 13.541666666666666,
+    "precisionTypesCI": [
+      8.087629796762789,
+      21.801314290671705
+    ],
+    "precisionTokens": 13.793103448275861,
+    "detectionPrecisionTokens": 16.379310344827587,
+    "nativePrecisionTokens": 64
+  },
+  "overall": {
+    "precisionTokens": 21.81063664996427,
+    "detectionPrecisionTokens": 23.948255360796193,
+    "nativePrecisionTokens": 68.674222201036,
+    "faComposition": {
+      "NE": 56.91560457723799,
+      "LW": 35.478904029899326,
+      "CP": 7.605491392862667,
+      "TB": 0
+    }
+  },
+  "population": {
+    "tailTypes": 3104
+  }
+}
